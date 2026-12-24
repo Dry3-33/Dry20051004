@@ -1,0 +1,14 @@
+{
+  "source": "/home/dry/slam_work/ros2_fixed",
+  "destination": "/mnt/e/download/indoor_slam_mapping/converted_ros1_noetic/indoor_slam_mapping_ros1.bag",
+  "messages": 50623,
+  "seconds": 102.71,
+  "counts": {
+    "/livox/imu": 38744,
+    "/tf_static": 2,
+    "/livox/lidar": 1937,
+    "/camera_info": 4970,
+    "/image_raw": 4970
+  },
+  "bag_size_bytes": 4190281854
+}

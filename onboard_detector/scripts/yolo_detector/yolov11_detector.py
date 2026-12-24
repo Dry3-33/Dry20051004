@@ -66,7 +66,18 @@ class yolo_detector:
 
     def vis_callback(self, event):
         if (self.img_detected == True):
-            self.img_pub.publish(self.br.cv2_to_imgmsg(self.detected_img, "bgr8"))
+            # Build the ROS Image manually: ROS Noetic cv_bridge's cv2_to_imgmsg
+            # is incompatible with OpenCV 5.0 type codes installed here (KeyError: 16).
+            img = np.ascontiguousarray(self.detected_img, dtype=np.uint8)
+            msg = Image()
+            msg.header.stamp = rospy.Time.now()
+            msg.height = img.shape[0]
+            msg.width = img.shape[1]
+            msg.encoding = "bgr8"
+            msg.is_bigendian = 0
+            msg.step = img.shape[1] * img.shape[2]
+            msg.data = img.tobytes()
+            self.img_pub.publish(msg)
 
     def bbox_callback(self, event):
         if (self.img_detected == True):

@@ -1,0 +1,28 @@
+<launch>
+  <!-- View the converted indoor_slam_mapping_ros1.bag in RViz.
+       Starts: CustomMsg->PointCloud2 relay + RViz + rosbag play (all in one).
+       Set play_bag:=false to start only relay + RViz and run rosbag play manually.
+  -->
+  <arg name="use_rviz" default="true" />
+  <arg name="use_yolo" default="true" />
+  <arg name="play_bag" default="true" />
+  <arg name="bag" default="/mnt/e/download/indoor_slam_mapping/converted_ros1_noetic/indoor_slam_mapping_ros1.bag" />
+
+  <node pkg="slam_view_tools" type="livox_to_pointcloud2.py" name="livox_to_pointcloud2" output="screen" />
+
+  <!-- YOLOv11n on /image_raw -> /slam_view_tools/detected_image (red 2D boxes).
+       This is RGB-only 2D detection, not LV-DOT's 3D dynamic obstacle tracker. -->
+  <node if="$(arg use_yolo)" pkg="slam_view_tools" type="yolo_overlay.py" name="slam_view_yolo_overlay" output="screen">
+    <param name="model" value="$(find slam_view_tools)/models/yolo11n.pt" />
+    <param name="conf" value="0.30" />
+    <param name="imgsz" value="352" />
+    <param name="rate" value="10.0" />
+    <param name="torch_threads" value="4" />
+  </node>
+
+  <node if="$(arg use_rviz)" pkg="rviz" type="rviz" name="rviz" output="log"
+        args="-d $(find slam_view_tools)/rviz/converted_bag_yolo.rviz" />
+
+  <node if="$(arg play_bag)" pkg="rosbag" type="play" name="player" output="screen"
+        args="--quiet -d 2 $(arg bag)" />
+</launch>

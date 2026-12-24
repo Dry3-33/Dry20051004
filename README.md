@@ -1,4 +1,7 @@
 # LV-DOT: LiDAR-Visual Dynamic Obstacle Detection and Tracking for Autonomous Robots
+
+> **新增成果入口（ROS 2 → ROS 1 录包迁移与可视化）**：本仓库新增了将 ROS 2 Humble（Ubuntu 22.04）录包转换为 ROS 1 Noetic（Ubuntu 20.04）可用 `.bag` 的脚本、全量校验与回放报告，以及 RViz 点云/相机/YOLOv11 红色 2D 识别框查看器。请先阅读 [`slam_migration/README.md`](slam_migration/README.md)。
+
 [![ROS1](https://img.shields.io/badge/ROS1-Noetic-blue.svg)](https://wiki.ros.org/noetic)
 [![Linux platform](https://img.shields.io/badge/platform-Ubuntu-27AE60.svg)](https://releases.ubuntu.com/20.04/)
 [![license](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT) 

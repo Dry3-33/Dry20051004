@@ -1,0 +1,40 @@
+Verification of ROS2 -> ROS1 conversion
+source (rosbag2): /home/dry/slam_work/ros2_fixed
+destination (rosbag1): /mnt/e/download/indoor_slam_mapping/converted_ros1_noetic/indoor_slam_mapping_ros1.bag
+
+/camera_info     4970 msgs  src_bytes_total=1789200  dst_bytes_total=1719620
+/image_raw       4970 msgs  src_bytes_total=3435601960  dst_bytes_total=3435567170
+/livox/imu      38744 msgs  src_bytes_total=12553056  dst_bytes_total=12514312
+/livox/lidar     1937 msgs  src_bytes_total=774974239  dst_bytes_total=736230079
+/tf_static          2 msgs  src_bytes_total=224  dst_bytes_total=211
+
+ordered timestamps identical: True
+ROS1 md5sums: /camera_info=c9a58c1b0b154e0e6da7578cb991d214, /image_raw=060021388200f6f0f447d0fcd9c64743, /livox/imu=6a62c6daae103f4ff57a132d6f95cec2, /livox/lidar=e4d6829bdfe657cb6c21a746c86b21a6, /tf_static=94810edda583a504dfda3829e70d7eec
+sample comparisons passed: 22 / 22
+errors: 0
+
+Note: ROS2 Header has no seq; ROS1 Header.seq is set to 0 for every message
+(same behaviour as the upstream rosbags converter).
+
+[PASS] /camera_info message #0 (ts=1794034454779092321): CameraInfo K=[883.663, 0.0, 313.631, 0.0, 886.539, 177.916, 0.0, 0.0, 1.0] D=[-0.4284, 1.3249, -0.0007, -0.0022, -6.8075]
+[PASS] /camera_info message #1242 (ts=1794034503284742832): CameraInfo K=[883.663, 0.0, 313.631, 0.0, 886.539, 177.916, 0.0, 0.0, 1.0] D=[-0.4284, 1.3249, -0.0007, -0.0022, -6.8075]
+[PASS] /camera_info message #2484 (ts=1794034547944365902): CameraInfo K=[883.663, 0.0, 313.631, 0.0, 886.539, 177.916, 0.0, 0.0, 1.0] D=[-0.4284, 1.3249, -0.0007, -0.0022, -6.8075]
+[PASS] /camera_info message #3727 (ts=1794034597515923162): CameraInfo K=[883.663, 0.0, 313.631, 0.0, 886.539, 177.916, 0.0, 0.0, 1.0] D=[-0.4284, 1.3249, -0.0007, -0.0022, -6.8075]
+[PASS] /camera_info message #4969 (ts=1794034648114146838): CameraInfo K=[883.663, 0.0, 313.631, 0.0, 886.539, 177.916, 0.0, 0.0, 1.0] D=[-0.4284, 1.3249, -0.0007, -0.0022, -6.8075]
+[PASS] /image_raw message #0 (ts=1794034454788305451): image 360x640 rgb8, 691200 bytes, sha256=7e4e5df4ec59e8c6
+[PASS] /image_raw message #1242 (ts=1794034503284654041): image 360x640 rgb8, 691200 bytes, sha256=d7bd5b91a7ad960d
+[PASS] /image_raw message #2484 (ts=1794034547944262007): image 360x640 rgb8, 691200 bytes, sha256=ba070c7610aba682
+[PASS] /image_raw message #3727 (ts=1794034597516205894): image 360x640 rgb8, 691200 bytes, sha256=6657a66ce0dffa9d
+[PASS] /image_raw message #4969 (ts=1794034648114021341): image 360x640 rgb8, 691200 bytes, sha256=00c97154f30da38c
+[PASS] /livox/imu message #0 (ts=1794034454435259096): Imu acc=[-0.4039, 0.0043, 0.8891] gyro=[0.0202, 0.0126, 0.0261]
+[PASS] /livox/imu message #9686 (ts=1794034502858019730): Imu acc=[-0.3804, -0.0865, 0.9362] gyro=[0.1544, 0.0605, -0.122]
+[PASS] /livox/imu message #19372 (ts=1794034551282793373): Imu acc=[-0.3731, 0.0016, 0.9249] gyro=[0.1694, 0.003, -0.2668]
+[PASS] /livox/imu message #29057 (ts=1794034599702437321): Imu acc=[-0.5382, -0.1622, 0.8273] gyro=[0.2258, 0.1074, -0.3425]
+[PASS] /livox/imu message #38743 (ts=1794034648128642165): Imu acc=[-0.4359, 0.0035, 0.9193] gyro=[0.0106, -0.0055, 0.0165]
+[PASS] /livox/lidar message #0 (ts=1794034454522817571): CustomMsg lidar_id=192 points=19968 timebase=1794034454417960620 pt0=(x=-1.4890,y=0.4360,z=1.5790,refl=87,tag=0,line=0)
+[PASS] /livox/lidar message #484 (ts=1794034502921435959): CustomMsg lidar_id=192 points=19968 timebase=1794034502817713432 pt0=(x=-1.3040,y=-1.4990,z=0.7790,refl=69,tag=0,line=0)
+[PASS] /livox/lidar message #968 (ts=1794034551320652431): CustomMsg lidar_id=192 points=19968 timebase=1794034551217946497 pt0=(x=-0.4720,y=-1.7810,z=-0.1620,refl=91,tag=0,line=0)
+[PASS] /livox/lidar message #1452 (ts=1794034599722530378): CustomMsg lidar_id=192 points=19968 timebase=1794034599617639897 pt0=(x=2.2410,y=1.4470,z=0.5830,refl=6,tag=0,line=0)
+[PASS] /livox/lidar message #1936 (ts=1794034648121624249): CustomMsg lidar_id=192 points=19968 timebase=1794034648017397949 pt0=(x=0.0000,y=0.0000,z=0.0000,refl=0,tag=0,line=0)
+[PASS] /tf_static message #0 (ts=1794034454455474012): TF: base_link->livox_frame
+[PASS] /tf_static message #1 (ts=1794034454651233277): TF: livox_frame->camera_optical_frame

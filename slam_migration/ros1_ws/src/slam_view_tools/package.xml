@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>slam_view_tools</name>
+  <version>0.0.1</version>
+  <description>RViz viewer for the converted indoor_slam_mapping ROS 1 bag: relays livox_ros_driver2/CustomMsg to sensor_msgs/PointCloud2 for display.</description>
+  <maintainer email="dry@example.com">dry</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>livox_ros_driver2</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>rosbag</exec_depend>
+</package>

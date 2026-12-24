@@ -1,0 +1,9 @@
+# Tested for the ROS 2 -> ROS 1 conversion (Python 3.8)
+rosbags==0.9.23
+numpy
+PyYAML
+# Tested for the optional YOLOv11 2D overlay
+ultralytics==8.4.183
+torch==2.4.1
+opencv-python
+# The OpenCV/cv_bridge issue on this machine is fixed in the LV-DOT yolov11_detector.py patch

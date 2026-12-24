@@ -1,0 +1,8 @@
+<launch>
+    <!-- LV-DOT on the official corridor_demo.bag (has depth image, pose and PointCloud2). -->
+    <arg name="use_rviz" default="true" />
+    <rosparam file="$(find onboard_detector)/cfg/detector_param_corridor_demo.yaml" ns="/onboard_detector" />
+    <node pkg="onboard_detector" type="detector_node" name="detector_node" output="screen" />
+    <node pkg="onboard_detector" type="yolov11_detector_node.py" name="yolov11_detector_node" output="log" />
+    <node if="$(arg use_rviz)" name="rviz" pkg="rviz" type="rviz" args="-d $(find onboard_detector)/rviz/detector_lv.rviz" />
+</launch>

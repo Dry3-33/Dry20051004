@@ -1,0 +1,18 @@
+path:        /mnt/e/download/indoor_slam_mapping/converted_ros1_noetic/indoor_slam_mapping_ros1.bag
+version:     2.0
+duration:    3:13s (193s)
+start:       Nov 07 2026 14:54:14.44 (1794034454.44)
+end:         Nov 07 2026 14:57:28.13 (1794034648.13)
+size:        3.9 GB
+messages:    50623
+compression: none [3454/3454 chunks]
+types:       livox_ros_driver2/CustomMsg [e4d6829bdfe657cb6c21a746c86b21a6]
+             sensor_msgs/CameraInfo      [c9a58c1b0b154e0e6da7578cb991d214]
+             sensor_msgs/Image           [060021388200f6f0f447d0fcd9c64743]
+             sensor_msgs/Imu             [6a62c6daae103f4ff57a132d6f95cec2]
+             tf2_msgs/TFMessage          [94810edda583a504dfda3829e70d7eec]
+topics:      /camera_info    4970 msgs    : sensor_msgs/CameraInfo     
+             /image_raw      4970 msgs    : sensor_msgs/Image          
+             /livox/imu     38744 msgs    : sensor_msgs/Imu            
+             /livox/lidar    1937 msgs    : livox_ros_driver2/CustomMsg
+             /tf_static         2 msgs    : tf2_msgs/TFMessage

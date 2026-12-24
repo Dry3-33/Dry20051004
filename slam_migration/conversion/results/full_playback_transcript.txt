@@ -1,0 +1,137 @@
+Started roscore (pid 3361)
+Bag: /mnt/e/download/indoor_slam_mapping/converted_ros1_noetic/indoor_slam_mapping_ros1.bag
+Rate: 1.0   Mode: full
+-rwxrwxrwx 1 dry dry 4.0G Dec 22 17:07 /mnt/e/download/indoor_slam_mapping/converted_ros1_noetic/indoor_slam_mapping_ros1.bag
+Probe node registered; subscribers:
+Subscriptions: 
+ * /camera_info [sensor_msgs/CameraInfo]
+ * /image_raw [sensor_msgs/Image]
+ * /livox/imu [sensor_msgs/Imu]
+ * /livox/lidar [livox_ros_driver2/CustomMsg]
+ * /tf_static [tf2_msgs/TFMessage]
+
+Services: 
+rosbag play exit=0  wall_seconds=195.47
+probe exit=0
+=== probe stdout tail ===
+[INFO] [1797930857.113436]: bag_playback_probe ready
+[INFO] [1797931057.033048]: probe final counts: {'/livox/imu': 38744, '/tf_static': 2, '/livox/lidar': 1937, '/camera_info': 4970, '/image_raw': 4970}
+=== probe snapshot ===
+{
+  "complete": true,
+  "counts": {
+    "/camera_info": 4970,
+    "/image_raw": 4970,
+    "/livox/imu": 38744,
+    "/livox/lidar": 1937,
+    "/tf_static": 2
+  },
+  "details": {
+    "camera_info": {
+      "D": [
+        -0.428387,
+        1.32493,
+        -0.00071,
+        -0.002167,
+        -6.807502
+      ],
+      "K": [
+        883.662968,
+        0.0,
+        313.630546,
+        0.0,
+        886.538719,
+        177.91595,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "distortion_model": "plumb_bob",
+      "frame_id": "",
+      "height": 360,
+      "width": 640
+    },
+    "image": {
+      "data_len": 691200,
+      "encoding": "rgb8",
+      "frame_id": "camera_optical_frame",
+      "height": 360,
+      "last_stamp": [
+        1794034648,
+        110359720
+      ],
+      "step": 1920,
+      "width": 640
+    },
+    "imu": {
+      "angular_velocity": [
+        0.010627,
+        -0.005541,
+        0.016516
+      ],
+      "frame_id": "livox_frame",
+      "last_stamp": [
+        1794034648,
+        128392067
+      ],
+      "linear_acceleration": [
+        -0.435869,
+        0.003548,
+        0.91933
+      ]
+    },
+    "lidar": {
+      "first_point": {
+        "line": 0,
+        "offset_time": 0,
+        "reflectivity": 87,
+        "tag": 0,
+        "x": -1.489,
+        "y": 0.436,
+        "z": 1.579
+      },
+      "first_point_num": 19968,
+      "first_points_len": 19968,
+      "frame_id": "livox_frame",
+      "last_point_num": 19968,
+      "last_points_len": 19968,
+      "last_stamp": [
+        1794034648,
+        17397949
+      ],
+      "lidar_id": 192,
+      "timebase": 1794034454417960620
+    },
+    "tf_static": [
+      [
+        "base_link",
+        "livox_frame"
+      ],
+      [
+        "livox_frame",
+        "camera_optical_frame"
+      ]
+    ]
+  },
+  "expected": {
+    "/camera_info": 4970,
+    "/image_raw": 4970,
+    "/livox/imu": 38744,
+    "/livox/lidar": 1937,
+    "/tf_static": 2
+  },
+  "first_msg_time": 1797930859.2527075,
+  "last_msg_time": 1797931052.9427536,
+  "node": "/bag_playback_probe",
+  "wall_started": 1797930856.983489
+}
+=== count check ===
+counts: {"/camera_info": 4970, "/image_raw": 4970, "/livox/imu": 38744, "/livox/lidar": 1937, "/tf_static": 2}
+PASS /camera_info expected 4970 got 4970
+PASS /image_raw expected 4970 got 4970
+PASS /livox/imu expected 38744 got 38744
+PASS /livox/lidar expected 1937 got 1937
+PASS /tf_static expected 2 got 2
+ALL COUNTS MATCH
+VERDICT=0
+SCRIPT_EXIT=True

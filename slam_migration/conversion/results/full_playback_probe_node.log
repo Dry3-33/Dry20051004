@@ -1,0 +1,2 @@
+[INFO] [1797930857.113436]: bag_playback_probe ready
+[INFO] [1797931057.033048]: probe final counts: {'/livox/imu': 38744, '/tf_static': 2, '/livox/lidar': 1937, '/camera_info': 4970, '/image_raw': 4970}
